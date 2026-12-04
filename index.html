@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AR – Porsche GT3 RS</title>
+  <!-- Biblioteca model-viewer (Google): cuida do 3D e do AR -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #111;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+    }
+    /* Botão que abre a câmera / AR */
+    #botao-ar {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #4f7cff;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    }
+    #aviso {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      text-align: center;
+      font-size: 14px;
+      opacity: .8;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Para trocar o objeto, mude o "src" para outro arquivo .glb
+    (ex.: um modelo seu exportado do Blender, colocado na mesma pasta: src="meu-modelo.glb").
+    No iPhone, o model-viewer converte o .glb para USDZ automaticamente.
+  -->
+  <model-viewer
+    src="porsche_gt3_rs.glb"
+    alt="Porsche GT3 RS em realidade aumentada"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-placement="floor"
+    ar-scale="auto"
+    camera-controls
+    touch-action="pan-y"
+    auto-rotate
+    camera-orbit="30deg 75deg auto"
+    shadow-intensity="1">
+
+    <button slot="ar-button" id="botao-ar">📷 Ver o carro aqui</button>
+  </model-viewer>
+
+  <div id="aviso">Toque no botão e aponte a câmera para o chão.</div>
+
+  <script>
+    const mv = document.querySelector('model-viewer');
+    const aviso = document.getElementById('aviso');
+
+    // Se o aparelho/navegador não suportar AR, avisa o usuário
+    mv.addEventListener('load', () => {
+      if (!mv.canActivateAR) {
+        aviso.textContent = 'Este navegador não suporta AR. Abra no Chrome (Android) ou Safari (iPhone).';
+      }
+    });
+
+    mv.addEventListener('ar-status', (e) => {
+      if (e.detail.status === 'failed') {
+        aviso.textContent = 'Não foi possível iniciar o AR. Verifique a permissão da câmera.';
+      }
+    });
+  </script>
+</body>
+</html>
