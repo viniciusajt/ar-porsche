@@ -3,88 +3,246 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AR – Porsche GT3 RS</title>
-  <!-- Biblioteca model-viewer (Google): cuida do 3D e do AR -->
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+  <meta name="theme-color" content="#0b0b0d">
+  <title>GT3 RS em Realidade Aumentada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #0b0b0d;
+      --fg: #f4f4f2;
+      --muted: #9a9aa0;
+      --accent: #ff5a1f;
+      --line: #26262b;
+    }
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
-      height: 100%;
-      background: #111;
-      font-family: system-ui, sans-serif;
-      color: #fff;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Archivo", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    model-viewer {
-      width: 100%;
-      height: 100%;
-      --poster-color: transparent;
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
-    /* Botão que abre a câmera / AR */
-    #botao-ar {
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 24px 36px;
+      min-height: 78svh;
+      isolation: isolate;
+    }
+    /* linhas de velocidade animadas no fundo */
+    .speed {
       position: absolute;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 14px 28px;
-      border: none;
-      border-radius: 999px;
-      background: #4f7cff;
-      color: #fff;
-      font-size: 17px;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 80% 30%, rgba(255,90,31,.18), transparent 60%),
+        radial-gradient(90% 60% at 10% 90%, rgba(255,255,255,.05), transparent 70%);
+    }
+    .speed span {
+      position: absolute;
+      height: 2px;
+      left: -40%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      animation: corre linear infinite;
+      opacity: .5;
+    }
+    .speed span:nth-child(1) { top: 18%; animation-duration: 2.2s; }
+    .speed span:nth-child(2) { top: 31%; animation-duration: 1.6s; animation-delay: .4s; width: 25%; }
+    .speed span:nth-child(3) { top: 44%; animation-duration: 2.8s; animation-delay: 1s; }
+    .speed span:nth-child(4) { top: 57%; animation-duration: 1.9s; animation-delay: .2s; width: 30%; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .8; }
+    .speed span:nth-child(5) { top: 66%; animation-duration: 2.4s; animation-delay: 1.3s; width: 20%; }
+    @keyframes corre {
+      to { transform: translateX(380%); }
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(255,90,31,.45);
+      padding: 6px 10px;
+      border-radius: 4px;
+      margin-bottom: 20px;
     }
-    #aviso {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      right: 16px;
-      text-align: center;
+    h1 {
+      margin: 0;
+      font-weight: 900;
+      font-size: clamp(64px, 22vw, 160px);
+      line-height: .86;
+      letter-spacing: -.04em;
+      font-style: italic;
+    }
+    h1 em {
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+      font-size: clamp(20px, 6vw, 36px);
+      letter-spacing: -.01em;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .sub {
+      margin: 18px 0 28px;
+      max-width: 30ch;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #c9c9cd;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      padding: 19px 24px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: .01em;
+      box-shadow: 0 10px 30px -8px rgba(255,90,31,.7);
+      transition: transform .15s ease;
+    }
+    .cta:active { transform: scale(.97); }
+    .cta svg { width: 22px; height: 22px; }
+    .peso {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ---------- Como funciona ---------- */
+    .passos {
+      padding: 36px 24px 12px;
+      border-top: 1px solid var(--line);
+    }
+    .passos h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+    li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .num {
+      font-weight: 900;
+      font-style: italic;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--accent);
+    }
+    li strong { display: block; font-size: 17px; margin-bottom: 3px; }
+    li span { color: #b5b5ba; font-size: 15px; line-height: 1.4; }
+
+    .compat {
+      margin: 30px 24px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       font-size: 14px;
-      opacity: .8;
+      line-height: 1.5;
+      color: #b5b5ba;
+    }
+    .compat b { color: var(--fg); }
+
+    footer {
+      padding: 28px 24px 36px;
+      font-size: 12px;
+      color: #6b6b72;
+    }
+
+    @media (min-width: 760px) {
+      .hero { padding: 60px 8vw 60px; }
+      .passos, footer { padding-left: 8vw; padding-right: 8vw; }
+      .compat { margin-left: 8vw; margin-right: 8vw; max-width: 640px; }
+      ol { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .speed span { animation: none; display: none; }
     }
   </style>
 </head>
 <body>
-  <!--
-    Para trocar o objeto, mude o "src" para outro arquivo .glb
-    (ex.: um modelo seu exportado do Blender, colocado na mesma pasta: src="meu-modelo.glb").
-    No iPhone, o model-viewer converte o .glb para USDZ automaticamente.
-  -->
-  <model-viewer
-    src="porsche_gt3_rs.glb"
-    alt="Porsche GT3 RS em realidade aumentada"
-    ar
-    ar-modes="webxr scene-viewer quick-look"
-    ar-placement="floor"
-    ar-scale="auto"
-    camera-controls
-    touch-action="pan-y"
-    auto-rotate
-    camera-orbit="30deg 75deg auto"
-    shadow-intensity="1">
 
-    <button slot="ar-button" id="botao-ar">📷 Ver o carro aqui</button>
-  </model-viewer>
+  <section class="hero">
+    <div class="speed" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
 
-  <div id="aviso">Toque no botão e aponte a câmera para o chão.</div>
+    <div class="tag">Realidade aumentada</div>
+    <h1>GT3 RS <em>na sua garagem. Ou na sua sala.</em></h1>
+    <p class="sub">Coloque o carro em tamanho real em qualquer lugar, direto pela câmera do celular. Sem baixar nenhum app.</p>
 
-  <script>
-    const mv = document.querySelector('model-viewer');
-    const aviso = document.getElementById('aviso');
+    <a class="cta" href="ar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+        <path d="M12 7.5l4 2.3v4.4l-4 2.3-4-2.3V9.8z"/>
+      </svg>
+      Ver em AR
+    </a>
+    <div class="peso">Modelo 3D de ~18 MB, use Wi‑Fi se puder.</div>
+  </section>
 
-    // Se o aparelho/navegador não suportar AR, avisa o usuário
-    mv.addEventListener('load', () => {
-      if (!mv.canActivateAR) {
-        aviso.textContent = 'Este navegador não suporta AR. Abra no Chrome (Android) ou Safari (iPhone).';
-      }
-    });
+  <section class="passos">
+    <h2>Como funciona</h2>
+    <ol>
+      <li>
+        <div class="num">01</div>
+        <div><strong>Toque em “Ver em AR”</strong><span>O carro carrega em 3D. Gire e dê zoom com os dedos.</span></div>
+      </li>
+      <li>
+        <div class="num">02</div>
+        <div><strong>Abra a câmera</strong><span>Toque em “Ver o carro aqui” e permita o acesso à câmera.</span></div>
+      </li>
+      <li>
+        <div class="num">03</div>
+        <div><strong>Aponte para o chão</strong><span>Mexa o celular devagar até ele reconhecer o piso. O carro aparece em tamanho real.</span></div>
+      </li>
+    </ol>
+  </section>
 
-    mv.addEventListener('ar-status', (e) => {
-      if (e.detail.status === 'failed') {
-        aviso.textContent = 'Não foi possível iniciar o AR. Verifique a permissão da câmera.';
-      }
-    });
-  </script>
+  <div class="compat">
+    <b>Funciona em:</b> Android com Chrome (aparelhos compatíveis com ARCore) e iPhone/iPad com Safari (iOS 12 ou mais recente). No computador, dá para ver o modelo em 3D, mas sem AR.
+  </div>
+
+  <footer>
+    Projeto experimental de realidade aumentada na web, feito com &lt;model-viewer&gt;.
+  </footer>
+
 </body>
 </html>
